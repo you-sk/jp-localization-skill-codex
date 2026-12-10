@@ -4,7 +4,7 @@
 ```
 extract.py        原文を src.json / units.json に抽出（ID・話者・文脈・最大バイト数を付ける）
 chunk(s).py       会話順・話者付きでチャンク化（text/chunks/cNNN.json）
-（翻訳）          Haiku サブエージェントを並列実行（Workflow を使う。7 体×4 チャンク、最大 20 並行）
+（翻訳）          現在のモデルでチャンクごとに翻訳（許可とツールがある場合のみ並列化）
 check_chunk.py    プレースホルダ・タグ・長さ・未訳を検査し、だめなものは訳し直す
 merge.py          統合。優先順位は fixes.json（英語キー）> fixes_auto > out/。正規化も行う
 postfix.py        用語・表記を統一（postfix.tsv / replace.json。* と正規表現が使える）
@@ -16,7 +16,7 @@ make_zip / make_dist / make_release.py   配布 zip を作る（テスト DLL �
 
 ## 翻訳前の準備
 - **用語集 `glossary.md/tsv`、文体表 `style.md/tone.md` を作る。** 話者ごとの一人称と口調まで決めておく（SpellForce 2）。
-- **固有名詞は先に Sonnet で決め、本文は Haiku で訳す。** マップの文章など、文脈が重いものは Sonnet で訳した（fheroes2）。
+- **固有名詞を先に決めて用語集へ記録し、本文を訳す。** 文脈が重い文章は周辺の会話や設定も確認する。特定のモデルや外部 API を前提にしない。
 - **既にある訳を探して活かす。**
   - 姉妹作・前作の訳を英文の完全一致で再利用する（TFTD は UFO から 559 行、HoMM1 は HoMM2 から 689 行、UA は DQK から 916 行、FiD は SF2 から 21,093 行）。
   - 公式日本語版の固有名詞（Dungeon Lords）を使う。

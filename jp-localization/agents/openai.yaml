@@ -1,0 +1,4 @@
+interface:
+  display_name: "ゲーム日本語化パッチ"
+  short_description: "PCゲームの日本語化パッチを調査・翻訳・実装し、表示と配布物を検証する"
+  default_prompt: "$jp-localization を使い、このゲームの版とエンジンを調べ、日本語化パッチの作成を進めてください。"
